@@ -1,0 +1,62 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS / Windows ###
+.DS_Store
+Thumbs.db
+
+### Logs and local config ###
+*.log
+.env
+
+### Maven extras ###
+dependency-reduced-pom.xml
+.flattened-pom.xml
+pom.xml.tag
+pom.xml.releaseBackup
+release.properties
+
+### Java crash dumps ###
+hs_err_pid*
+
+### Editor swap/backup files (vim/nvim etc.) ###
+*.swp
+*~
+
+### Local secrets and databases ###
+.env.*
+!.env.example
+*.db
+*.sqlite
