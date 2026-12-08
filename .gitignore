@@ -40,6 +40,7 @@ Thumbs.db
 ### Logs and local config ###
 *.log
 .env
+NOTES.md
 
 ### Maven extras ###
 dependency-reduced-pom.xml
