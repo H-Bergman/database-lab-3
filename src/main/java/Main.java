@@ -5,12 +5,11 @@ import java.util.List;
 
 public class Main {
 
-    private static WorkoutClassRepository repo;
-
     static void main() {
         PersistenceConfiguration pConf = new PersistenceConfiguration("mysql")
                 .managedClass(Instructor.class)
                 .managedClass(WorkoutClass.class)
+                .managedClass(Member.class)
                 .property("jakarta.persistence.jdbc.url", System.getenv("MYSQL_URL"))
                 .property("jakarta.persistence.jdbc.user", System.getenv("MYSQL_USERNAME"))
                 .property("jakarta.persistence.jdbc.password", System.getenv("MYSQL_PASSWORD"))
@@ -18,7 +17,8 @@ public class Main {
                 .property("hibernate.format_sql", "true");
 
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(pConf)) {
-            repo = new WorkoutClassRepository(emf);
+            WorkoutClassRepository repo = new WorkoutClassRepository(emf);
+            MemberRepository memberRepo = new MemberRepository(emf);
 
             // Create
             WorkoutClass createClass = repo.create(new WorkoutClass("Back workout", "Tuesday", LocalTime.of(11,0), 15, getInstructor(emf)));
@@ -57,6 +57,32 @@ public class Main {
             repo.delete(createClass.getId());
             IO.println("\nDeleted Workout class with ID: " + createClass.getId() +
                     "\nFind after delete: " + repo.findById(createClass.getId()));
+            IO.println("────────────────────────────");
+
+            // Member FindAll
+            List<Member> members = memberRepo.findAll();
+            IO.println();
+            IO.println("All Members found: ");
+            members.forEach(IO::println);
+            IO.println("────────────────────────────");
+
+            // Member CreateBooking + findClassesByMemberId
+            List<WorkoutClass> classesBefore = memberRepo.findClassesByMemberId(1);
+            IO.println();
+            IO.println("Found Workout classes before createBooking: ");
+            classesBefore.forEach(IO::println);
+            memberRepo.createBooking(1, 1);
+            List<WorkoutClass> classesAfter = memberRepo.findClassesByMemberId(1);
+            IO.println();
+            IO.println("Found Workout classes after createBooking: ");
+            classesAfter.forEach(IO::println);
+            IO.println("────────────────────────────");
+
+            // Member findMembersFromClassId
+            List<Member> membersFound = memberRepo.findMembersFromClassId(1);
+            IO.println();
+            IO.println("Found Members from class: ");
+            membersFound.forEach(IO::println);
             IO.println("────────────────────────────");
         }
     }
