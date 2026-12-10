@@ -1,0 +1,69 @@
+import jakarta.persistence.*;
+
+import java.time.LocalTime;
+import java.util.List;
+
+public class Main {
+
+    private static WorkoutClassRepository repo;
+
+    static void main() {
+        PersistenceConfiguration pConf = new PersistenceConfiguration("mysql")
+                .managedClass(Instructor.class)
+                .managedClass(WorkoutClass.class)
+                .property("jakarta.persistence.jdbc.url", System.getenv("MYSQL_URL"))
+                .property("jakarta.persistence.jdbc.user", System.getenv("MYSQL_USERNAME"))
+                .property("jakarta.persistence.jdbc.password", System.getenv("MYSQL_PASSWORD"))
+                .property("hibernate.show_sql", "true")
+                .property("hibernate.format_sql", "true");
+
+        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(pConf)) {
+            repo = new WorkoutClassRepository(emf);
+
+            // Create
+            WorkoutClass createClass = repo.create(new WorkoutClass("Back workout", "Tuesday", LocalTime.of(11,0), 15, getInstructor(emf)));
+            IO.println();
+            IO.println("Created Workout class: " + createClass);
+            IO.println("────────────────────────────");
+
+            // FindById
+            WorkoutClass findByIdClass = repo.findById(createClass.getId());
+            IO.println();
+            IO.println("Found Workout class by ID: " + findByIdClass);
+            IO.println("────────────────────────────");
+
+            // FindAll
+            List<WorkoutClass> allClasses = repo.findAll();
+            IO.println();
+            IO.println("All Workout classes found: ");
+            allClasses.forEach(IO::println);
+            IO.println("────────────────────────────");
+
+            // FindByWeekday
+            List<WorkoutClass> weekdayClasses = repo.findByWeekday("Tuesday");
+            IO.println();
+            IO.println("All Workout classes on Tuesday found: ");
+            weekdayClasses.forEach(IO::println);
+            IO.println("────────────────────────────");
+
+            // Update
+            createClass.setMaxSpots(20);
+            WorkoutClass updateClass = repo.update(createClass);
+            IO.println();
+            IO.println("Updated Workout class: " + updateClass);
+            IO.println("────────────────────────────");
+
+            // Delete
+            repo.delete(createClass.getId());
+            IO.println("\nDeleted Workout class with ID: " + createClass.getId() +
+                    "\nFind after delete: " + repo.findById(createClass.getId()));
+            IO.println("────────────────────────────");
+        }
+    }
+
+    private static Instructor getInstructor(EntityManagerFactory emf) {
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.find(Instructor.class, 1);
+        }
+    }
+}
