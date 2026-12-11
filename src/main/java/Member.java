@@ -21,7 +21,6 @@ public class Member {
     @JoinTable(name = "booking", joinColumns = @JoinColumn(name = "member_id"), inverseJoinColumns = @JoinColumn(name = "class_id"))
     private Set<WorkoutClass> classes = new HashSet<>();
 
-
     public Member() {}
     public Member(String name, String email) {
         this.name = name;

@@ -83,5 +83,4 @@ public class WorkoutClassRepository {
             return em.createQuery(jpql, WorkoutClass.class).setParameter("weekday", weekday).getResultList();
         }
     }
-
 }

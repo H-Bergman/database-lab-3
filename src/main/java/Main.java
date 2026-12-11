@@ -20,6 +20,8 @@ public class Main {
             WorkoutClassRepository repo = new WorkoutClassRepository(emf);
             MemberRepository memberRepo = new MemberRepository(emf);
 
+            /* - ↓ - WorkoutClassRepository - ↓ - */
+
             // Create
             WorkoutClass createClass = repo.create(new WorkoutClass("Back workout", "Tuesday", LocalTime.of(11,0), 15, getInstructor(emf)));
             IO.println();
@@ -59,14 +61,17 @@ public class Main {
                     "\nFind after delete: " + repo.findById(createClass.getId()));
             IO.println("────────────────────────────");
 
-            // Member FindAll
+
+            /* - ↓ - MemberRepository - ↓ - */
+
+            // FindAll
             List<Member> members = memberRepo.findAll();
             IO.println();
             IO.println("All Members found: ");
             members.forEach(IO::println);
             IO.println("────────────────────────────");
 
-            // Member CreateBooking + findClassesByMemberId
+            // CreateBooking + FindClassesByMemberId
             List<WorkoutClass> classesBefore = memberRepo.findClassesByMemberId(1);
             IO.println();
             IO.println("Found Workout classes before createBooking: ");
@@ -78,7 +83,7 @@ public class Main {
             classesAfter.forEach(IO::println);
             IO.println("────────────────────────────");
 
-            // Member findMembersFromClassId
+            // FindMembersFromClassId
             List<Member> membersFound = memberRepo.findMembersFromClassId(1);
             IO.println();
             IO.println("Found Members from class: ");
